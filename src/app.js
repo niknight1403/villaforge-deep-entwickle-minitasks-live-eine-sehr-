@@ -1,52 +1,34 @@
+// Load-Guard: Integritätsprüfung für localStorage
+function getTasks() {
+  try {
+    const stored = localStorage.getItem('minitasks');
+    if (!stored) return [];
+    const parsed = JSON.parse(stored);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (e) {
+    console.error('LocalStorage korrupt, setze zurück:', e);
+    localStorage.removeItem('minitasks');
+    return [];
+  }
+}
+
+function saveTasks(tasks) {
+  localStorage.setItem('minitasks', JSON.stringify(tasks));
+}
+
+// Initialisierung
 document.addEventListener('DOMContentLoaded', () => {
-  const taskInput = document.getElementById('taskInput');
-  const addTaskBtn = document.getElementById('addTaskBtn');
-  const taskList = document.getElementById('taskList');
-
-  let tasks = JSON.parse(localStorage.getItem('tasks')) || [];
-
-  const renderTasks = () => {
-    taskList.innerHTML = '';
-    tasks.forEach((task, index) => {
-      const li = document.createElement('li');
-      li.innerHTML = `
-        <input type="checkbox" ${task.completed ? 'checked' : ''} data-index="${index}">
-        <span style="text-decoration: ${task.completed ? 'line-through' : 'none'}">${task.text}</span>
-        <button data-index="${index}">Löschen</button>
-      `;
-      taskList.appendChild(li);
-    });
-  };
-
-  const saveTasks = () => {
-    localStorage.setItem('tasks', JSON.stringify(tasks));
-    renderTasks();
-  };
-
-  addTaskBtn.addEventListener('click', () => {
-    const text = taskInput.value.trim();
-    if (text) {
-      tasks.push({ text, completed: false });
-      taskInput.value = '';
-      saveTasks();
-    }
-  });
-
-  taskList.addEventListener('change', (e) => {
-    if (e.target.tagName === 'INPUT') {
-      const index = e.target.getAttribute('data-index');
-      tasks[index].completed = e.target.checked;
-      saveTasks();
-    }
-  });
-
-  taskList.addEventListener('click', (e) => {
-    if (e.target.tagName === 'BUTTON') {
-      const index = e.target.getAttribute('data-index');
-      tasks.splice(index, 1);
-      saveTasks();
-    }
-  });
-
-  renderTasks();
+  const tasks = getTasks();
+  renderTasks(tasks);
 });
+
+function renderTasks(tasks) {
+  const list = document.getElementById('task-list');
+  if (!list) return;
+  list.innerHTML = '';
+  tasks.forEach((task, index) => {
+    const li = document.createElement('li');
+    li.textContent = task.text;
+    list.appendChild(li);
+  });
+}
