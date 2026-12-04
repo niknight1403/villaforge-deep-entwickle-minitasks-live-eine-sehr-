@@ -1,1 +1,13 @@
-{"name":"minitasks-live","version":"1.0.0","scripts":{"test":"echo 'Keine JS-Abhaengigkeiten fuer Vanilla-JS erforderlich.' && exit 0","build":"echo 'Statische App: Kein Build-Schritt notwendig.'","smoke":"node -e \"const fs = require('fs'); const content = fs.readFileSync('index.html', 'utf8'); if(content.includes('MiniTasks') && content.includes('localStorage')) process.exit(0); else process.exit(1);\""}}
+{
+  "name": "minitasks-live",
+  "version": "1.0.0",
+  "description": "Minimalist mobile task list",
+  "scripts": {
+    "build": "mkdir -p dist && cp index.html dist/ && cp style.css dist/ && cp script.js dist/",
+    "test": "node tests/test_logic.js",
+    "smoke": "node tests/smoke_test.js"
+  },
+  "devDependencies": {
+    "jest": "^29.0.0"
+  }
+}
