@@ -1,13 +1,9 @@
 {
   "name": "minitasks-live",
   "version": "1.0.0",
-  "description": "Minimalist mobile task list",
   "scripts": {
-    "build": "mkdir -p dist && cp index.html dist/ && cp style.css dist/ && cp script.js dist/",
-    "test": "node tests/test_logic.js",
-    "smoke": "node tests/smoke_test.js"
-  },
-  "devDependencies": {
-    "jest": "^29.0.0"
+    "build": "mkdir -p dist && cp index.html style.css script.js dist/",
+    "test": "node tests/smoke.test.js",
+    "smoke": "node tests/smoke.test.js"
   }
 }

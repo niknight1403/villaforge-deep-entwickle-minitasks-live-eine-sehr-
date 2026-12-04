@@ -4,13 +4,38 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MiniTasks Live</title>
-    <link rel="stylesheet" href="style.css">
+    <style>
+        body { font-family: sans-serif; max-width: 400px; margin: 20px auto; padding: 0 10px; }
+        #task-input { width: 100%; padding: 10px; box-sizing: border-box; }
+        ul { list-style: none; padding: 0; }
+        li { display: flex; justify-content: space-between; padding: 10px; border-bottom: 1px solid #eee; }
+        .done { text-decoration: line-through; color: gray; }
+    </style>
 </head>
 <body>
-    <h1>MiniTasks Live</h1>
-    <input type="text" id="taskInput" placeholder="Neue Aufgabe...">
-    <button id="addTaskBtn">Hinzufügen</button>
-    <ul id="taskList"></ul>
-    <script src="app.js"></script>
+    <h1>MiniTasks</h1>
+    <input type="text" id="task-input" placeholder="Neue Aufgabe...">
+    <ul id="task-list"></ul>
+
+    <script>
+        const input = document.getElementById('task-input');
+        const list = document.getElementById('task-list');
+        let tasks = JSON.parse(localStorage.getItem('tasks') || '[]');
+
+        function render() {
+            list.innerHTML = '';
+            tasks.forEach((t, i) => {
+                const li = document.createElement('li');
+                li.innerHTML = `<span class="${t.done ? 'done' : ''}" onclick="toggle(${i})">${t.text}</span> <button onclick="remove(${i})">x</button>`;
+                list.appendChild(li);
+            });
+            localStorage.setItem('tasks', JSON.stringify(tasks));
+        }
+
+        input.onkeypress = (e) => { if(e.key === 'Enter') { tasks.push({text: input.value, done: false}); input.value = ''; render(); } };
+        window.toggle = (i) => { tasks[i].done = !tasks[i].done; render(); };
+        window.remove = (i) => { tasks.splice(i, 1); render(); };
+        render();
+    </script>
 </body>
 </html>
